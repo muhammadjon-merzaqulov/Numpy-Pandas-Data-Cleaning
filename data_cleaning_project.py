@@ -12,10 +12,13 @@ Original file is located at
 import pandas as pd
 import numpy as np
 import sqlite3 as sql
+from pathlib import Path
 
-df1 = pd.read_csv("/content/sample_data/data/only_wood_customer_us_1.csv")
-df2 = pd.read_csv("/content/sample_data/data/only_wood_customer_us_2.csv", sep=';')
-df3 = pd.read_csv("/content/sample_data/data/only_wood_customer_us_3.csv", sep="\t|,")
+DATA_DIR = Path(__file__).resolve().parent
+
+df1 = pd.read_csv(DATA_DIR / "only_wood_customer_us_1.csv")
+df2 = pd.read_csv(DATA_DIR / "only_wood_customer_us_2.csv", sep=';')
+df3 = pd.read_csv(DATA_DIR / "only_wood_customer_us_3.csv", sep="\t|,", engine="python")
 
 """# Step - 1 , `df1`"""
 
@@ -147,8 +150,8 @@ data
 data.info() #data is ready
 
 def df_to_sql(df):
-    sql_data = sql.connect("data_ready.db")
-    return df.to_sql(name="customers", con=sql_data, if_exists="replace")
+    with sql.connect(DATA_DIR / "data_ready.db") as sql_data:
+        return df.to_sql(name="customers", con=sql_data, if_exists="replace")
 
 df_to_sql(data)
 
