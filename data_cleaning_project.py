@@ -13,6 +13,7 @@ import pandas as pd
 import numpy as np
 import sqlite3 as sql
 from pathlib import Path
+from contextlib import closing
 
 DATA_DIR = Path(__file__).resolve().parent
 
@@ -150,7 +151,7 @@ data
 data.info() #data is ready
 
 def df_to_sql(df):
-    with sql.connect(DATA_DIR / "data_ready.db") as sql_data:
+    with closing(sql.connect(DATA_DIR / "data_ready.db")) as sql_data:
         return df.to_sql(name="customers", con=sql_data, if_exists="replace")
 
 df_to_sql(data)
